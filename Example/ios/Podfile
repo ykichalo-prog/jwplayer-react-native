@@ -37,5 +37,19 @@ target 'RNJWPlayer' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |config|
+        config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++20'
+      end
+    end
+
+    # Patch fmt PCH to disable consteval (incompatible with Xcode 26 Clang)
+    pch_path = File.join(installer.sandbox.root, 'Target Support Files/fmt/fmt-prefix.pch')
+    if File.exist?(pch_path)
+      content = File.read(pch_path)
+      unless content.include?('FMT_USE_CONSTEVAL')
+        File.write(pch_path, "#define FMT_USE_CONSTEVAL 0\n" + content)
+      end
+    end
   end
 end

@@ -19,6 +19,7 @@ import YoutubeExample from './screens/YoutubeExample';
 import PlayerInModal from './screens/PlayerInModal';
 import GlobalPlayerExample from './screens/GlobalPlayerExample';
 import PlaylistItemMetadataExample from './screens/PlaylistItemMetadataExample';
+import FullScreenBug from './screens/FullScreenBug';
 
 const Stack = createNativeStackNavigator();
 
@@ -33,20 +34,35 @@ export default class App extends Component {
               contentStyle: {
                 // React Navigation will automatically handle safe areas
               },
-            }}
-          >
+            }}>
             <Stack.Screen name="Home" component={Home} />
             <Stack.Screen name="Single" component={SingleExample} />
-            <Stack.Screen name="On Before Next Playlist Item" component={OnBeforeNextPlaylistItemExample} />
+            <Stack.Screen
+              name="On Before Next Playlist Item"
+              component={OnBeforeNextPlaylistItemExample}
+            />
             <Stack.Screen name="Modal" component={PlayerInModal} />
             <Stack.Screen name="List" component={ListExample} />
             <Stack.Screen name="DRM" component={DRMExample} />
             <Stack.Screen name="Local" component={LocalFileExample} />
             <Stack.Screen name="Sources" component={SourcesExample} />
             <Stack.Screen name="Youtube" component={YoutubeExample} />
-            <Stack.Screen name="Global Player" component={GlobalPlayerExample} />
-            <Stack.Screen name="Item Metadata" component={PlaylistItemMetadataExample} />
-            <Stack.Screen name="TypeScript Example" component={TypeScriptExample} />
+            <Stack.Screen
+              name="Global Player"
+              component={GlobalPlayerExample}
+            />
+            <Stack.Screen
+              name="Item Metadata"
+              component={PlaylistItemMetadataExample}
+            />
+            <Stack.Screen
+              name="TypeScript Example"
+              component={TypeScriptExample}
+            />
+            <Stack.Screen
+              name="Full screen bug"
+              component={FullScreenBug}
+            />
           </Stack.Navigator>
         </NavigationContainer>
       </SafeAreaProvider>
